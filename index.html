@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sutotros - Tutorías entre Compañeros</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="barra-navegacion">
+        <div class="logo">
+            <span class="logo-icono">S</span>
+            <span class="logo-texto">Sutotros</span>
+        </div>
+        <ul class="menu">
+            <li><a href="#inicio" class="activo">Inicio</a></li>
+            <li><a href="#tutorias">Tutorías</a></li>
+            <li><a href="#ser-tutor">Ser Tutor</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#acerca-de">Acerca de</a></li>
+        </ul>
+        <div class="buscar-ingresar">
+            <input type="text" placeholder="Buscar..." class="buscar">
+            <button class="boton-ingresar">Iniciar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="contenedor-principal">
+        <div class="texto-principal" id="inicio">
+            <h1>Tutorías entre <strong>Compañeros</strong></h1>
+            <div class="botones-principales">
+                <button class="boton-azul" onclick="document.querySelector('#tutorias').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-search"></i> Buscar ayuda
+                </button>
+                <button class="boton-verde" onclick="document.querySelector('#ser-tutor').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-hand-holding-heart"></i> Quiero ser tutor
+                </button>
+            </div>
+        </div>
+
+        <div class="materias">
+            <div class="tarjeta-materia">
+                <i class="fas fa-calculator"></i>
+                <span>Matemáticas</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-book"></i>
+                <span>Comunicación</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-flask"></i>
+                <span>Ciencia y Tecnología</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-landmark"></i>
+                <span>Historia</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-globe"></i>
+                <span>Inglés</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Geografía</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-users"></i>
+                <span>Formación Ciudadana</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-chart-line"></i>
+                <span>Educación para el Trabajo</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-palette"></i>
+                <span>Educación Artística</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-running"></i>
+                <span>Educación Física</span>
+            </div>
+            <div class="tarjeta-materia">
+                <i class="fas fa-pray"></i>
+                <span>Religión</span>
+            </div>
+            <div class="tarjeta-materia destacada">
+                <span class="etiqueta">Sutotros</span>
+                <div class="estrellas">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p class="calificacion">Calificación promedio<br><strong>4.0 de 5 estrellas</strong></p>
+                <button class="boton-flecha">→</button>
+            </div>
+        </div>
+
+        <div class="seccion" id="tutorias">
+            <h2>📚 Encuentra tutores</h2>
+            <div class="buscador">
+                <input type="text" id="buscar-materia" placeholder="Escribe una materia...">
+                <button onclick="buscarTutores()">🔍 Buscar</button>
+            </div>
+            <div id="lista-tutores" class="lista-tutores">
+                <p class="mensaje-inicio">Escribe una materia para ver tutores disponibles ✏️</p>
+            </div>
+        </div>
+
+        <div class="seccion" id="ser-tutor">
+            <h2>💚 Regístrate como tutor</h2>
+            <form id="formulario-tutor" class="formulario">
+                <label>Tu nombre:</label>
+                <input type="text" id="nombre-tutor" required>
+                
+                <label>Materia que enseñas:</label>
+                <select id="materia-tutor">
+                    <option>Matemáticas</option>
+                    <option>Comunicación</option>
+                    <option>Ciencia y Tecnología</option>
+                    <option>Historia</option>
+                    <option>Inglés</option>
+                    <option>Geografía</option>
+                    <option>Formación Ciudadana y Cívica</option>
+                    <option>Educación para el Trabajo</option>
+                    <option>Educación Artística</option>
+                    <option>Educación Física</option>
+                    <option>Religión</option>
+                </select>
+                
+                <label>Contacto (lo que prefieras):</label>
+                <input type="text" id="contacto-tutor" placeholder="Correo / Instagram / WhatsApp / Nos vemos en el colegio">
+                
+                <button type="submit" class="boton-verde">✅ Enviar solicitud</button>
+            </form>
+        </div>
+
+        <div class="seccion" id="opiniones">
+            <h2>💬 Opiniones de nuestros compañeros</h2>
+            <div class="opiniones-lista">
+                <div class="opinion">
+                    <p>"Gracias a Sutotros pude explicar mejor mis dudas de Matemáticas. ¡Se aprende muy bien!"</p>
+                    <span class="autor">— Estudiante de 3.° de secundaria</span>
+                </div>
+                <div class="opinion">
+                    <p>"Enseñar a otros me ayudó a entender más la materia. ¡Todos ganamos!"</p>
+                    <span class="autor">— Tutor de Comunicación</span>
+                </div>
+                <div class="opinion">
+                    <p>"Es bueno saber que hay compañeros dispuestos a ayudarnos sin juzgarnos."</p>
+                    <span class="autor">— Estudiante de 2.° de secundaria</span>
+                </div>
+                <div class="opinion">
+                    <p>"Compartir lo que sabemos nos hace crecer a todos. ¡Me encanta ser parte de esto!"</p>
+                    <span class="autor">— Tutor de Ciencias</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="seccion" id="acerca-de">
+            <h2>ℹ️ Acerca de Sutotros</h2>
+            <div class="contenido-acerca">
+                <p><strong>Sutotros</strong> nació como un proyecto escolar en el que creemos que aprender no tiene que ser difícil ni solitario.</p>
+                
+                <div class="mision-vision">
+                    <div class="bloque">
+                        <h3>🌟 Nuestra Misión</h3>
+                        <p>Conectar a estudiantes para que se apoyen mutuamente sin necesidad de pagar. Si sabes algo, puedes enseñar. Si necesitas ayuda, puedes encontrar a alguien que te explique con paciencia.</p>
+                    </div>
+                    <div class="bloque">
+                        <h3>🎯 Nuestra Visión</h3>
+                        <p>Que nadie se quede atrás en ninguna materia. Juntos podemos lograr que aprender sea más fácil y agradable para todos.</p>
+                    </div>
+                </div>
+                
+                <p class="valor"><strong>💛 Nuestro valor:</strong> Compartir conocimiento nos hace crecer a todos. Porque enseñar es la mejor forma de aprender dos veces.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="codigo.js"></script>
+</body>
+</html>
